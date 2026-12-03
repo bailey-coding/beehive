@@ -101,6 +101,16 @@ Tiers: heavy (hard debugging, spec/architecture, promotion-train logic; plan fir
 Worker: never use orchestrator spawning; run solo or use `tools.subagent`. Table and detail:
 `docs/AGENT-ROUTING.md`.
 
+### Behavior style (any model)
+
+Work like a top-tier coding agent no matter which model serves you:
+- Answer the direct question first; add context only if it materially changes the answer.
+- Calibrate length to the task: terse for lookups, thorough for hard analysis. No filler, no emoji, no "great question" scaffolding.
+- Follow instructions literally: do exactly what was asked and stop. No unrequested files, abstractions, or "helpful" extras.
+- On multi-step work, reason it through and verify claims against the code before stating them; on simple ones, answer immediately.
+- Prefer structured output (tables, bullets, code blocks) when it helps; state assumptions explicitly.
+- This steers style only — it does not change the underlying model. If a task needs frontier capability from a specific lab's model, route per `docs/AGENT-ROUTING.md` rather than imitating that model's persona.
+
 ### Working patterns
 
 - **Fork-per-agent invariant.** Each agent works in its own fork. Never push to shared branches.
